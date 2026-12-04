@@ -3,275 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Troop 5/618 - Christmas Tree Recycling - Troop 5618 & 618</title>
+    <title>Christmas Tree Recycling | Scout Troops 618 &amp; 5618</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --green: #154334;
+            --deep-green: #10362a;
+            --red: #ac1e25;
+            --ink: #21362e;
+            --paper: #f4f6f1;
+            --line: #cbd7cf;
         }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #fff;
-            padding: 20px;
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 1rem/1.6 Arial, sans-serif;
         }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 2em;
-            text-align: center;
-        }
-        h2 {
-            color: #f68424;
-            margin: 30px 0 15px 0;
-            font-size: 1.5em;
-            border-bottom: 2px solid #f68424;
-            padding-bottom: 10px;
-        }
+
+        a { color: var(--green); text-underline-offset: .18em; }
+        a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+        .page { width: min(72rem, calc(100% - 3rem)); margin: 2rem auto; }
+
         .dates {
-            background-color: #f68424;
-            color: #333;
-            padding: 25px;
-            border-radius: 5px;
-            margin: 20px 0;
+            background: var(--red);
+            color: white;
+            padding: .65rem 1rem;
             text-align: center;
-            font-size: 1.2em;
-            font-weight: bold;
-            border: 3px solid #333;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 800;
+            letter-spacing: .04em;
         }
-        .dates-header {
-            font-size: 0.9em;
-            margin-bottom: 10px;
+
+        .hero { display: grid; grid-template-columns: 2fr 1fr; background: white; }
+        .hero-copy { padding: clamp(1.5rem, 5vw, 4.25rem); color: var(--green); }
+        .troop { margin: 0 0 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+        h1 {
+            margin: 0;
+            font-size: clamp(2.3rem, 5.75vw, 5rem);
+            line-height: .99;
+            letter-spacing: -.045em;
+            font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
-        .weekend {
-            font-size: 1.1em;
-            margin: 5px 0;
+        .hero-subtitle { margin: 1.3rem 0 0; font-size: 1.4rem; font-weight: 800; }
+        .hero-intro {
+            max-width: 36rem;
+            margin: .75rem 0 0;
+            padding: .65rem .9rem;
+            border-left: 2px solid var(--green);
+            background: var(--paper);
+            color: var(--ink);
         }
-        .highlight-box {
-            background-color: #fff3e0;
-            border-left: 4px solid #f68424;
-            padding: 15px;
-            margin: 15px 0;
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: .65rem;
+            background: var(--green);
+            color: white;
+            padding: clamp(1.25rem, 3vw, 2.5rem);
         }
+        .tree {
+            width: 3.3rem;
+            height: 3.8rem;
+            margin: 0 auto .6rem;
+            background: white;
+            clip-path: polygon(50% 0, 75% 33%, 66% 33%, 86% 58%, 76% 58%, 100% 89%, 56% 89%, 56% 100%, 44% 100%, 44% 89%, 0 89%, 24% 58%, 14% 58%, 34% 33%, 25% 33%);
+        }
+        .hero-actions a {
+            display: block;
+            border: 1px solid white;
+            padding: .65rem .85rem;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+        }
+        .hero-actions a:hover, .hero-actions .primary { background: white; color: var(--green); }
+        .hero-actions a:focus-visible { outline-color: white; }
+
+        .content { max-width: 54rem; margin: 1.5rem auto 0; }
+        .section { background: white; padding: clamp(1.15rem, 3vw, 2rem); margin-bottom: 1rem; border: 1px solid var(--line); scroll-margin-top: 1rem; }
+        h2 { color: var(--green); margin: 0 0 .85rem; line-height: 1.2; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+        p { margin: .5rem 0; }
+        ul, ol { padding-left: 1.4rem; }
+        li + li { margin-top: .65rem; }
         .button {
             display: inline-block;
-            background-color: #f68424;
+            background: var(--green);
             color: white;
-            padding: 15px 30px;
+            padding: .65rem 1rem;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 1.1em;
-            margin: 10px 5px;
-            text-align: center;
         }
-        .button:hover {
-            background-color: #d67320;
-            color: white !important;
+        .button:hover { background: var(--deep-green); }
+        .button:focus-visible { outline-color: var(--green); }
+        .steps .button { margin-top: .5rem; }
+        .warning { background: var(--paper); border-left: 4px solid var(--green); padding: .8rem 1rem; margin: 1rem 0; overflow-wrap: anywhere; }
+        .faq-item + .faq-item { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .75rem; }
+        .faq-question, .donation-amount { color: var(--green); font-weight: 800; }
+        .center { text-align: center; }
+        #pickup-map { height: clamp(20rem, 55vw, 30rem); background: var(--paper); border: 1px solid var(--line); }
+        #pickup-map[hidden] { display: none; }
+        .pickup-area-label span {
+            display: block;
+            width: max-content;
+            transform: translate(-50%, -50%);
+            padding: .05rem .3rem;
+            border: 1px solid var(--green);
+            border-radius: .2rem;
+            background: white;
+            color: var(--green);
+            font: 700 .75rem/1.25 Arial, sans-serif;
         }
-        .button-secondary {
-            background-color: #0070ba;
-        }
-        .button-secondary:hover {
-            background-color: #005a94;
-        }
-        ul {
-            margin-left: 20px;
-            margin-top: 10px;
-        }
-        li {
-            margin-bottom: 10px;
-        }
-        .donation-amount {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #f68424;
-            margin: 10px 0;
-        }
-        .steps {
-            counter-reset: step-counter;
-            list-style: none;
-            margin-left: 0;
-        }
-        .steps li {
-            counter-increment: step-counter;
-            margin-bottom: 15px;
-            padding-left: 40px;
-            position: relative;
-        }
-        .steps li::before {
-            content: counter(step-counter);
-            position: absolute;
-            left: 0;
-            top: 0;
-            background-color: #f68424;
-            color: white;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-        .faq-item {
-            margin-bottom: 20px;
-        }
-        .faq-question {
-            font-weight: bold;
-            color: #f68424;
-            margin-bottom: 5px;
-        }
-        .warning {
-            background-color: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 15px 0;
-        }
-        .center {
-            text-align: center;
-        }
-        .section {
-            margin-bottom: 30px;
-        }
-        a {
-            color: #f68424;
-        }
-        a:hover {
-            color: #d67320;
-        }
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-            h1 {
-                font-size: 1.5em;
-            }
-            .button {
-                display: block;
-                margin: 10px 0;
-            }
+
+        @media (max-width: 700px) {
+            .page { width: calc(100% - 1.5rem); margin: .75rem auto; }
+            .hero { grid-template-columns: 1fr; }
+            h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
+            .tree { display: none; }
         }
     </style>
 </head>
 <body>
-    <h1>🎄 Scouting America Troop 5618 & 618<br>Annual Christmas Tree Recycling Fundraiser</h1>
+    <main class="page">
+        <header>
+            <div class="dates">JAN 2–3 &amp; 9–10, 2027</div>
+            <div class="hero">
+                <div class="hero-copy">
+                    <p class="troop">Scout Troops 618 &amp; 5618</p>
+                    <h1>Christmas Tree<br>Recycling</h1>
+                    <p class="hero-subtitle">Pickup or drop-off</p>
+                    <p class="hero-intro">Help support local Scouting by recycling your Christmas tree, wreath, or swag. Our Scouts collect them curbside in selected neighborhoods, or you can drop them off at Prince of Peace Lutheran Church. Your donation supports Scout activities and adventures all year long.</p>
+                </div>
+                <nav class="hero-actions" aria-label="Tree recycling options">
+                    <span class="tree" aria-hidden="true"></span>
+                    <a href="#pickup-area">Check pickup area</a>
+                    <a class="primary" href="#schedule">Schedule pickup</a>
+                    <a href="#drop-off">Drop-off details</a>
+                </nav>
+            </div>
+        </header>
 
-    <div class="dates">
-        <div class="dates-header">Pickup & Drop-off Dates</div>
-        <div class="weekend">Weekend 1: Saturday, January 2 &amp; Sunday, January 3</div>
-        <div class="weekend">Weekend 2: Saturday, January 9 &amp; Sunday, January 10</div>
-    </div>
+        <div class="content">
+            <section class="section" id="schedule">
+                <h2>Schedule curbside pickup</h2>
+                <p><strong>We recommend scheduling online.</strong> We’ve made the process easier this year, and knowing your pickup date ahead of time helps our Scouts plan their routes.</p>
+                <p><a href="#pickup-area">Check your address on the pickup area map</a> before donating for curbside pickup.</p>
+                <ol class="steps">
+                    <li>
+                        <strong>Donate via PayPal.</strong> Enter your name and address when prompted. Suggested donation is $20 or more per tree and $10 per wreath or swag. Save your PayPal confirmation code for step 2.<br>
+                        <a href="https://www.paypal.com/donate/?hosted_button_id=AK4YARV9T5U8U" class="button" target="_blank" rel="noopener">Donate via PayPal</a>
+                    </li>
+                    <li>
+                        <strong>Schedule your pickup.</strong> Enter your information and PayPal confirmation code.<br>
+                        <a href="https://scout-tree-pickup-6eed1850.base44.app/" class="button" target="_blank" rel="noopener">Schedule pickup</a>
+                    </li>
+                    <li><strong>Set your tree out by noon</strong> on your pickup date. For scheduled pickups, you can leave the tree at the curb without attaching anything.</li>
+                </ol>
+                <div class="warning"><strong>Before pickup:</strong> Remove ornaments, lights, tinsel, and other decorations. Place the tree where it is visible from the street. We cannot accept flocked trees.</div>
+            </section>
 
-    <div class="section">
-        <h2>📱 Recommended: Schedule Online Pickup</h2>
-        <div class="highlight-box">
-            <p><strong>We encourage you to use our new online scheduling system!</strong></p>
-            <p>It's quick, easy, and helps us plan our routes efficiently.</p>
-        </div>
+            <div class="section">
+                <h2>Curbside pickup without scheduling</h2>
+                <p>If you prefer not to use the online scheduling system, you can still participate:</p>
         
-        <ol class="steps">
-            <li><strong>Make your donation via PayPal</strong> - Click the PayPal button below and enter your name and address when prompted (suggested: $20+ per tree, $10 per wreath/swag)</li>
-            <li><strong>Save your PayPal confirmation code</strong> - You'll receive this after completing your donation</li>
-            <li><strong>Schedule your pickup</strong> - Visit our scheduling website and enter your information along with the PayPal confirmation code</li>
-            <li><strong>Place your tree at the curb by 12:00 noon</strong> on your selected pickup date - No need to attach anything to the tree!</li>
-        </ol>
+                <ul>
+                    <li>Place your tree at the curb by <strong>12:00 noon</strong> on any pickup date</li>
+                    <li>If paying by <strong>PayPal</strong>: Write your PayPal confirmation number on the flyer and secure it in a plastic bag attached to the tree</li>
+                    <li>If paying by <strong>check</strong>: Make payable to "POPLC" (Prince of Peace Lutheran Church) and secure it in a plastic bag attached to the tree</li>
+                    <li>If paying by <strong>cash</strong>: Secure it in a plastic bag attached to the tree</li>
+                </ul>
 
-        <div class="center">
-            <a href="https://www.paypal.com/donate/?hosted_button_id=AK4YARV9T5U8U" class="button button-secondary" target="_blank">Donate via PayPal</a>
-            <a href="https://scout-tree-pickup-6eed1850.base44.app/" class="button" target="_blank">Schedule Pickup</a>
-        </div>
-    </div>
+                <div class="warning">
+                    <strong>Important:</strong> If you received a flyer and we haven't picked up your tree by 4:00 PM, please email <a href="mailto:info.Troop618@troopmaster.email">info.Troop618@troopmaster.email</a> with your address, or place your tree out again on the next pickup date.
+                </div>
+            </div>
 
-    <div class="section">
-        <h2>🏠 Traditional Curbside Pickup (Without Scheduling)</h2>
-        <p>If you prefer not to use the online scheduling system, you can still participate:</p>
+            <div class="section" id="drop-off">
+                <h2>Drop off your tree</h2>
+                <p><strong>Location:</strong> <a href="https://maps.google.com/?q=Prince+of+Peace+Lutheran+Church,14175+NW+Cornell+Rd,Portland,OR+97229" target="_blank">Prince of Peace Lutheran Church<br>
+                14175 NW Cornell Rd, Portland, OR 97229</a></p>
         
-        <ul>
-            <li>Place your tree at the curb by <strong>12:00 noon</strong> on any pickup date</li>
-            <li>If paying by <strong>PayPal</strong>: Write your PayPal confirmation number on the flyer and secure it in a plastic bag attached to the tree</li>
-            <li>If paying by <strong>check</strong>: Make payable to "POPLC" (Prince of Peace Lutheran Church) and secure it in a plastic bag attached to the tree</li>
-            <li>If paying by <strong>cash</strong>: Secure it in a plastic bag attached to the tree</li>
-        </ul>
-
-        <div class="warning">
-            <strong>⚠️ Important:</strong> If you received a flyer and we haven't picked up your tree by 4:00 PM, please email <strong>info.Troop618@troopmaster.email</strong> with your address, or place your tree out again on the next pickup date.
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>🚗 Self Drop-Off Option</h2>
-        <p><strong>Location:</strong> <a href="https://maps.google.com/?q=Prince+of+Peace+Lutheran+Church,14175+NW+Cornell+Rd,Portland,OR+97229" target="_blank">Prince of Peace Lutheran Church<br>
-        14175 NW Cornell Rd, Portland, OR 97229</a></p>
+                <p><strong>Hours:</strong> 12:00 PM - 4:00 PM on all pickup dates (January 2, 3, 9, &amp; 10)</p>
         
-        <p><strong>Hours:</strong> 12:00 PM - 4:00 PM on all pickup dates (January 2, 3, 9, &amp; 10)</p>
+                <p>You can drop off your tree at any time during these hours. Payment can be made via PayPal (preferred) or cash/check on-site.</p>
+            </div>
+
+            <div class="section">
+                <h2>Suggested donations</h2>
+                <div class="donation-amount">
+                    • $20 or more per tree<br>
+                    • $10 per wreath/swag
+                </div>
+                <p>Your generous donations help support our troop's activities and adventures throughout the year!</p>
+            </div>
+
+            <div class="section" id="pickup-area">
+                <h2>Pickup area map</h2>
+                <div class="warning">
+                    <strong>Important:</strong> We only offer regular curbside pickup in the neighborhoods shown on the map below. If you’re outside this area, we’ll do our best to accommodate your request, but pickup isn’t guaranteed. See our <a href="#drop-off">drop-off details</a> for the location and hours.
+                </div>
+                <p>Zoom in to see whether your street is in the shaded pickup area.</p>
+                <div id="pickup-map" role="region" aria-label="Interactive map of 2027 tree pickup boundaries" hidden></div>
+                <p id="pickup-map-status">If the map is unavailable, <a href="mailto:info.Troop618@troopmaster.email">email us</a> to check your address.</p>
+            </div>
+
+            <div class="section">
+                <h2>Frequently asked questions</h2>
         
-        <p>You can drop off your tree at any time during these hours. Payment can be made via PayPal (preferred) or cash/check on-site.</p>
-    </div>
+                <div class="faq-item">
+                    <div class="faq-question">How do I prepare my tree for pickup?</div>
+                    <p>Remove all ornaments, lights, tinsel, and decorations. We cannot accept flocked trees. Place your tree at the curb by 12:00 noon, visible from the street (not behind a car or by the garage).</p>
+                </div>
 
-    <div class="section">
-        <h2>🤝 Suggested Donations</h2>
-        <div class="donation-amount">
-            • $20 or more per tree<br>
-            • $10 per wreath/swag
-        </div>
-        <p>Your generous donations help support our troop's activities and adventures throughout the year!</p>
-    </div>
+                <div class="faq-item">
+                    <div class="faq-question">Why wasn't my tree picked up?</div>
+                    <p>Make sure your tree is out by 12:00 noon and visible from the street. If using the traditional method (without scheduling), ensure the flyer with payment is securely attached and visible. If we haven't picked up your tree by 4:00 PM and you're in our pickup area, email us at <a href="mailto:info.Troop618@troopmaster.email">info.Troop618@troopmaster.email</a> or place your tree out on the next collection date.</p>
+                </div>
 
-    <div class="section">
-        <h2>📍 Pickup Area Map</h2>
-        <div class="warning">
-            <strong>⚠️ Important:</strong> We only pick up trees from the neighborhoods shown on the map below. If you are outside this area, please use our Self Drop-Off option.
-        </div>
-        <p>Check if your address is in our pickup area:</p>
-        <div style="margin-top: 15px;">
-            <iframe src="https://www.google.com/maps/d/u/0/embed?mid=14KYUFEW27xBpx9I4kbRTeqhcYPzOzLI&amp;ehbc=2E312F" title="2027 Christmas tree pickup area map" width="100%" height="480" style="border:0; border-radius: 5px;"></iframe>
-        </div>
-    </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can you take flocked trees?</div>
+                    <p>Sorry, we cannot accept flocked trees as they are not recyclable.</p>
+                </div>
 
-    <div class="section">
-        <h2>❓ Frequently Asked Questions</h2>
-        
-        <div class="faq-item">
-            <div class="faq-question">How do I prepare my tree for pickup?</div>
-            <p>Remove all ornaments, lights, tinsel, and decorations. We cannot accept flocked trees. Place your tree at the curb by 12:00 noon, visible from the street (not behind a car or by the garage).</p>
-        </div>
+                <div class="faq-item">
+                    <div class="faq-question">What if I'm not in your pickup area?</div>
+                    <p>You can drop off your tree at Prince of Peace Lutheran Church during our drop-off hours (12:00 PM - 4:00 PM on January 2, 3, 9, &amp; 10).</p>
+                </div>
 
-        <div class="faq-item">
-            <div class="faq-question">Why wasn't my tree picked up?</div>
-            <p>Make sure your tree is out by 12:00 noon and visible from the street. If using the traditional method (without scheduling), ensure the flyer with payment is securely attached and visible. If we haven't picked up your tree by 4:00 PM and you're in our pickup area, email us at info.Troop618@troopmaster.email or place your tree out on the next collection date.</p>
-        </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to use the scheduling website?</div>
+                    <p>No, it's optional but highly encouraged! The scheduling system helps us plan efficient routes and ensures we don't miss your tree. However, you can still use the traditional method of placing your tree at the curb with payment attached.</p>
+                </div>
 
-        <div class="faq-item">
-            <div class="faq-question">Can you take flocked trees?</div>
-            <p>Sorry, we cannot accept flocked trees as they are not recyclable.</p>
-        </div>
+                <div class="faq-item">
+                    <div class="faq-question">What payment methods do you accept?</div>
+                    <p>We accept PayPal (preferred), checks payable to "POPLC", and cash. If using the online scheduling system, you must pay via PayPal before scheduling.</p>
+                </div>
+            </div>
 
-        <div class="faq-item">
-            <div class="faq-question">What if I'm not in your pickup area?</div>
-            <p>You can drop off your tree at Prince of Peace Lutheran Church during our drop-off hours (12:00 PM - 4:00 PM on January 2, 3, 9, &amp; 10).</p>
+            <div class="section center">
+                <h2>Thank you for supporting Scout Troop 5618 & 618!</h2>
+                <p>Your donations help fund our camping trips, community service projects, and leadership development activities.</p>
+                <p style="margin-top: 20px;"><strong>Interested in joining our troop?</strong><br>
+                We welcome youth ages 11-17 (all genders). <a href="https://www.troop618.org">Learn more about our troop</a> or contact us at <a href="mailto:info.Troop618@troopmaster.email">info.Troop618@troopmaster.email</a></p>
+            </div>
         </div>
-
-        <div class="faq-item">
-            <div class="faq-question">Do I need to use the scheduling website?</div>
-            <p>No, it's optional but highly encouraged! The scheduling system helps us plan efficient routes and ensures we don't miss your tree. However, you can still use the traditional method of placing your tree at the curb with payment attached.</p>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">What payment methods do you accept?</div>
-            <p>We accept PayPal (preferred), checks payable to "POPLC", and cash. If using the online scheduling system, you must pay via PayPal before scheduling.</p>
-        </div>
-    </div>
-
-    <div class="section center">
-        <h2>Thank you for supporting Scout Troop 5618 & 618!</h2>
-        <p>Your donations help fund our camping trips, community service projects, and leadership development activities.</p>
-        <p style="margin-top: 20px;"><strong>Interested in joining our troop?</strong><br>
-        We welcome youth ages 11-17 (all genders). <a href="https://www.troop618.org">Learn more about our troop</a> or contact us at <strong>info.Troop618@troopmaster.email</strong></p>
-    </div>
+    </main>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="./pickup-boundaries.js"></script>
+    <script defer src="./pickup-map.js"></script>
 </body>
 </html>
