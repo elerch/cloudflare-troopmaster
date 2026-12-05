@@ -130,12 +130,20 @@
             h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
             .tree { display: none; }
         }
+        @media (max-width: 480px) {
+            .dates {
+                padding-inline: .35rem;
+                font-size: clamp(.8125rem, 3.8vw, 1rem);
+                font-weight: 700;
+                letter-spacing: normal;
+            }
+        }
     </style>
 </head>
 <body>
     <main class="page">
         <header>
-            <div class="dates">January 2027 · Sat 2 &amp; Sun 3 · Sat 9 &amp; Sun 10</div>
+            <div class="dates">January&nbsp;2027 · Sat&nbsp;2 &amp; Sun&nbsp;3 · Sat&nbsp;9 &amp; Sun&nbsp;10</div>
             <div class="hero">
                 <div class="hero-copy">
                     <p class="troop">Scout Troops 618 &amp; 5618</p>
